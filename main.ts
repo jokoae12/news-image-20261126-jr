@@ -20,6 +20,7 @@ const RED: [number, number, number] = [178, 34, 34];
 const BLUE: [number, number, number] = [29, 78, 137];
 const SKY: [number, number, number] = [120, 165, 205];
 const ORANGE: [number, number, number] = [214, 110, 30];
+const YELLOW: [number, number, number] = [232, 190, 60];
 const PANEL: [number, number, number] = [233, 226, 210];
 const GREY: [number, number, number] = [90, 86, 76];
 const WHITE: [number, number, number] = [255, 255, 255];
@@ -286,7 +287,8 @@ function drawIcon(kind: string, x: number, y: number, s: number): void {
     rect(x + 28 * s, y + 28 * s, 3 * s, 6 * s, BLUE);
   } else if (kind === "flame") {
     tri(x + 18 * s, y, x + 2 * s, y + 30 * s, x + 34 * s, y + 30 * s, ORANGE);
-    tri(x + 18 * s, y + 12 * s, x + 10 * s, y + 30 * s, x + 26 * s, y + 30 * s, RED);
+    tri(x + 18 * s, y + 9 * s, x + 9 * s, y + 30 * s, x + 27 * s, y + 30 * s, RED);
+    tri(x + 18 * s, y + 18 * s, x + 13 * s, y + 30 * s, x + 23 * s, y + 30 * s, YELLOW);
   }
 }
 function drawGlobe(cx: number, cy: number, r: number): void {
@@ -322,6 +324,7 @@ function main(): void {
   centerText("TRADE WAR", 28 + 75, 132, 2, WHITE);
   drawText(HERO_HEAD[0], 28, 168, 11, INK);
   drawText(HERO_HEAD[1], 28, 168 + 7 * 11 + 22, 11, RED);
+  rect(28, 346, 649, 4, RED);
   drawGlobe(896, 252, 78);
   const subY = paragraph(HERO_SUB, 28, 356, 2, 78, INK);
   hline(28, 448, W - 56, INK);
@@ -336,6 +339,7 @@ function main(): void {
     const y = 466;
     rect(x, y, pw, 250, PANEL);
     rect(x, y, pw, 26, p.color);
+    rect(x, y + 26, 6, 224, p.color);
     drawText(p.tag, x + 12, y + 7, 2, WHITE);
     drawIcon(p.icon, x + pw - 52, y + 34, 1);
     paragraph(p.title, x + 12, y + 40, 2, 18, INK);
